@@ -1,5 +1,27 @@
 # Changelog / 更新日志
 
+## 2026-12-21
+
+- 新增 `doc_batch.py`：零依赖文档批处理——文件清单 CSV（inventory）、
+  GBK→UTF-8 批量转码并统一换行（convert）、多文本合并带标题（merge）、
+  按行去重保序（dedupe）、安全批量重命名（rename，默认预演、
+  绝不覆盖已有文件，--apply 才执行）。
+  Added `doc_batch.py`: zero-dependency batch document utilities —
+  CSV file inventory, GBK→UTF-8 conversion with LF normalisation,
+  headed text merging, order-preserving line dedupe, and safe batch
+  rename (dry-run by default, never overwrites, `--apply` to execute).
+- 新增 `test_doc_batch.py` 离线单元测试（7 项：清单、转码、合并、
+  去重、重命名预演/执行/不覆盖）。
+  Added offline unit tests in `test_doc_batch.py` (7 tests).
+- README 补齐 `cny_vnd.py` 与 `doc_batch.py` 的功能、用法与文件表。
+  README now documents `cny_vnd.py` and `doc_batch.py`.
+- 第一期进度：① A股行情筛选 ✅ ② 中越翻译汇率 ✅ ③ 文档批处理 ✅
+  —— 第一期三件套全部完成。下一期候选：筛选结果导出、汇率离线缓存、
+  文档批处理递归重命名。
+  Phase 1 complete: ① A-share screening ✅ ② CNY–VND + glossary ✅
+  ③ document batch processing ✅. Next-phase candidates: screener
+  export, offline rate cache, recursive rename.
+
 ## 2026-12-14
 
 - 新增 `cny_vnd.py`：人民币↔越南盾换算 + 离线中越常用词表（工地/商务）。

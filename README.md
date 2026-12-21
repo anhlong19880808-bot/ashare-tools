@@ -18,6 +18,18 @@ A股行情与选股小工具集 —— 基于腾讯公开行情接口的零依�
 - **Transparent screening example** — strong movers, near intraday high/low,
   active turnover. Rules are plain and easy to adapt.
   透明可改的选股筛选示例：强势异动、接近日内高/低点、成交活跃。
+- **CNY↔VND converter + zh–vi glossary / 人民币↔越南盾换算 + 中越词表**
+  (`cny_vnd.py`) — free no-key rate endpoint with `--rate` override,
+  Chinese/Vietnamese amount shorthand (`2.5万`, `500k`, `2tr5`), and an
+  offline construction/business glossary with tone-free Vietnamese search.
+  免费免 Key 汇率接口（可手工指定汇率），支持中越金额简写，
+  离线工地/商务词表，越南语可不带声调搜索。
+- **Batch document utilities / 文档批处理** (`doc_batch.py`) — CSV file
+  inventory, GBK→UTF-8 conversion with LF normalisation, headed text
+  merging, order-preserving line dedupe, and safe batch rename
+  (dry-run by default, never overwrites).
+  文件清单 CSV、GBK→UTF-8 转码统一换行、文本合并、按行去重、
+  安全批量重命名（默认预演、绝不覆盖）。
 
 ## Usage / 用法
 
@@ -30,8 +42,22 @@ python3 ashare_quote.py --json 603186
 python3 screen_example.py
 python3 screen_example.py --codes 603186,300502,002409 --min-move 3
 
+# CNY-VND + glossary / 汇率换算与查词
+python3 cny_vnd.py 2.5万
+python3 cny_vnd.py --word hoa don
+
+# Document batch / 文档批处理
+python3 doc_batch.py inventory ./docs --out inventory.csv --recursive
+python3 doc_batch.py convert ./docs_gbk ./docs_utf8
+python3 doc_batch.py merge a.txt b.txt --out merged.md
+python3 doc_batch.py dedupe list.txt --out list_clean.txt
+python3 doc_batch.py rename ./docs --replace "report " "报告_" --prefix "工地_"
+python3 doc_batch.py rename ./docs --replace "report " "报告_" --apply
+
 # Tests (offline) / 离线测试
 python3 -m unittest test_ashare_quote -v
+python3 -m unittest test_cny_vnd -v
+python3 -m unittest test_doc_batch -v
 ```
 
 Example output / 输出示例：
@@ -47,6 +73,11 @@ Example output / 输出示例：
 | `ashare_quote.py` | Quote fetching + parsing library & CLI / 行情抓取解析与命令行 |
 | `screen_example.py` | Watchlist screener example / 自选池筛选示例 |
 | `test_ashare_quote.py` | Offline unit tests / 离线单元测试 |
+| `cny_vnd.py` | CNY↔VND converter + zh–vi glossary / 汇率换算与中越词表 |
+| `test_cny_vnd.py` | Offline unit tests / 离线单元测试 |
+| `doc_batch.py` | Batch document utilities / 文档批处理 |
+| `test_doc_batch.py` | Offline unit tests / 离线单元测试 |
+| `CHANGELOG.md` | Changelog / 更新日志 |
 
 ## Requirements / 环境
 
