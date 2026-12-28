@@ -18,6 +18,12 @@ A股行情与选股小工具集 —— 基于腾讯公开行情接口的零依�
 - **Transparent screening example** — strong movers, near intraday high/low,
   active turnover. Rules are plain and easy to adapt.
   透明可改的选股筛选示例：强势异动、接近日内高/低点、成交活跃。
+- **Screener export / 筛选结果导出** (`screen_example.py --export`) —
+  export hits as CSV, JSON or a Markdown table, in display order
+  (largest absolute move first); empty results still export a valid
+  header-only / `[]` document.
+  把命中结果导出为 CSV、JSON 或 Markdown 表格，顺序与屏幕显示一致；
+  零命中也导出合法的空文档，方便复盘留档。
 - **CNY↔VND converter + zh–vi glossary / 人民币↔越南盾换算 + 中越词表**
   (`cny_vnd.py`) — free no-key rate endpoint with `--rate` override,
   Chinese/Vietnamese amount shorthand (`2.5万`, `500k`, `2tr5`), and an
@@ -41,6 +47,9 @@ python3 ashare_quote.py --json 603186
 # Watchlist screening / 自选池筛选
 python3 screen_example.py
 python3 screen_example.py --codes 603186,300502,002409 --min-move 3
+python3 screen_example.py --export csv --out hits.csv
+python3 screen_example.py --export json
+python3 screen_example.py --export md --out hits.md
 
 # CNY-VND + glossary / 汇率换算与查词
 python3 cny_vnd.py 2.5万
@@ -56,6 +65,7 @@ python3 doc_batch.py rename ./docs --replace "report " "报告_" --apply
 
 # Tests (offline) / 离线测试
 python3 -m unittest test_ashare_quote -v
+python3 -m unittest test_screen_example -v
 python3 -m unittest test_cny_vnd -v
 python3 -m unittest test_doc_batch -v
 ```
@@ -71,8 +81,9 @@ Example output / 输出示例：
 | File | Description |
 | --- | --- |
 | `ashare_quote.py` | Quote fetching + parsing library & CLI / 行情抓取解析与命令行 |
-| `screen_example.py` | Watchlist screener example / 自选池筛选示例 |
+| `screen_example.py` | Watchlist screener example + export / 自选池筛选示例与结果导出 |
 | `test_ashare_quote.py` | Offline unit tests / 离线单元测试 |
+| `test_screen_example.py` | Offline unit tests (export) / 离线单元测试（导出） |
 | `cny_vnd.py` | CNY↔VND converter + zh–vi glossary / 汇率换算与中越词表 |
 | `test_cny_vnd.py` | Offline unit tests / 离线单元测试 |
 | `doc_batch.py` | Batch document utilities / 文档批处理 |

@@ -1,5 +1,24 @@
 # Changelog / 更新日志
 
+## 2026-12-28
+
+- `screen_example.py` 新增筛选结果导出：`--export csv|json|md`
+  配 `--out` 指定路径（默认 `screen_hits.<格式>`）。导出顺序与屏幕
+  显示一致（按涨跌幅绝对值降序）；CSV 命中理由以 `; ` 拼接，JSON
+  保留理由列表，Markdown 表格自动转义 `|`；零命中时仍输出合法的
+  空文档（只有表头 / `[]`）。
+  Added screener export to `screen_example.py`: `--export csv|json|md`
+  with `--out` (default `screen_hits.<format>`), in display order
+  (largest absolute move first). CSV joins reasons with `; `, JSON
+  keeps them as a list, Markdown escapes `|`; empty hit lists still
+  produce valid header-only / `[]` documents.
+- 新增 `test_screen_example.py` 离线单元测试（8 项：筛选回归、
+  导出排序、CSV 回读、JSON 结构、Markdown 转义、空结果、
+  非法格式拒绝、写文件）。
+  Added offline unit tests in `test_screen_example.py` (8 tests).
+- 下一期候选余项：汇率离线缓存、文档批处理递归重命名。
+  Remaining next-phase candidates: offline rate cache, recursive rename.
+
 ## 2026-12-21
 
 - 新增 `doc_batch.py`：零依赖文档批处理——文件清单 CSV（inventory）、
